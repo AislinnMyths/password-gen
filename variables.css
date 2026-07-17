@@ -1,0 +1,22 @@
+:root {
+  --darkGay: #353535;
+  --lightGray: #c8c9c8;
+  --whitesmoke: #f5f5f5;
+  --grayishYellow: #bdbbb0;
+  --darkGrayishYellow: #8a897c;
+
+  --bgPage: var(--whitesmoke);
+  --txt: var(--darkGay);
+  --bgCard: var(--darkGrayishYellow);
+  --bgBtn: var(--grayishYellow);
+  --bgControls: var(--lightGray);
+  --details: var(--darkGay);
+}
+
+[data-theme="dark"] {
+  --bgPage: var(--darkGay);
+  --txt: var(--whitesmoke);
+  --bgCard: var(--darkGrayishYellow);
+  --bgBtn: var(--grayishYellow);
+  --bgControls: var(--lightGray);
+}

@@ -1,0 +1,163 @@
+@import url(variables.css);
+
+/* ===================================== BASICS ==================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  display: flex;
+}
+
+body {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  background-color: var(--bgPage);
+  justify-content: center;
+  align-items: center;
+  align-content: center;
+}
+
+/* ===================================== CARD ==================================== */
+
+#title {
+  text-transform: uppercase;
+  font-size: 25px;
+  margin: 10px;
+}
+
+#titleBox {
+  display: flex;
+  flex-direction: row;
+}
+
+#appBox {
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  border-bottom: 5px solid var(--details);
+  border-left: 5px solid var(--details);
+  background-color: var(--bgCard);
+  color: var(--txt);
+  width: 600px;
+  height: 600px;
+  border-radius: 20px;
+  margin: 20px;
+  padding: 20px;
+  align-items: center;
+  align-content: center;
+  justify-content: center;
+}
+ #sliderBox{
+  display: flex;
+  flex-direction: row;
+  margin-top: auto;
+  font-weight: bold;
+
+ }
+
+#sliderBox label {
+  margin-right: 10px;
+  white-space: nowrap
+}
+
+#passOutput {
+  display: block;
+  width: 300px;
+  height: 25px;
+  margin: 20px;
+  border-radius: 5px;
+  background-color: var(--bgControls);
+  color: var(--txt);
+  box-shadow: 0px 2px 0px rgba(53, 53, 53, 0.1);
+}
+
+#passBox {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin-bottom: auto;
+}
+
+/* ===================================== BUTTONS ==================================== */
+
+.btn {
+  background-color: var(--bgBtn);
+  color: var(--txt);
+  box-shadow: 0px 2px 0px rgba(53, 53, 53, 0.2);
+  border-radius: 12px;
+  border: none;
+  font-size: 20px;
+  font-weight: bold;
+  margin: 10px;
+  padding: 5px;
+}
+
+#genBtnBox{
+ margin: auto;
+}
+
+#genBtn {
+  width: 125px;
+  height: 50px;
+}
+
+/* ===================================== SLIDER ==================================== */
+
+/* Target Input */
+#range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 250px;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* --- Webkit Browsers --- */
+#range::-webkit-slider-runnable-track {
+  height: 20px;
+  background: linear-gradient(
+    to right,
+    var(--details) var(--range-pct, 0%),
+    var(--bgBtn) var(--range-pct, 0%)
+  );
+  border-radius: 5px;
+  border: 0px solid var(--bgCard);
+  box-shadow: 0px 2px 0px rgba(53, 53, 53, 0.1);
+}
+
+#range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  height: 25px;
+  width: 25px;
+  background: var(--details);
+  border-radius: 10px;
+  border: 2px solid var(--bgControls);
+  box-shadow: 0px 4px 8px rgba(53, 53, 53, 0.3);
+  margin-top: -5.5px;
+}
+
+/* --- Firefox --- */
+#range::-moz-range-track {
+  height: 20px;
+  background: linear-gradient(
+    to right,
+    var(--details) var(--range-pct, 0%),
+    var(--bgBtn) var(--range-pct, 0%)
+  );
+  border-radius: 5px;
+  border: 0px solid var(--bgCard);
+  box-shadow: 0px 2px 0px rgba(53, 53, 53, 0.1);
+}
+
+#range::-moz-range-thumb {
+  height: 25px;
+  width: 25px;
+  background: var(--details);
+  border-radius: 10px;
+  border: 2px solid var(--bgControls);
+  box-shadow: 0px 4px 8px rgba(53, 53, 53, 0.3);
+}

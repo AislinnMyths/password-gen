@@ -1,11 +1,69 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document</title>
-</head>
-<body>
-  
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Password Generator</title>
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body>
+    <div id="appBox">
+      <div id="titleBox">
+        <h1 id="title">Password Generator</h1>
+        <button class="btn" id="themeBtn" aria-label="Light/Dark themes">
+          <i data-lucide="moon"></i>
+        </button>
+      </div>
+
+      <div id="sliderBox">
+        <label for="range">Number of characters:</label>
+        <input
+          type="range"
+          id="range"
+          name="range"
+          min="13"
+          max="25"
+          value="16"
+          step="1"
+          list="marks"
+        />
+        <datalist id="marks">
+          <option value="13" label="13"></option>
+          <option value="14" label="14"></option>
+          <option value="15" label="15"></option>
+          <option value="16" label="16"></option>
+          <option value="17" label="17"></option>
+          <option value="18" label="18"></option>
+          <option value="19" label="19"></option>
+          <option value="20" label="20"></option>
+          <option value="21" label="21"></option>
+          <option value="22" label="22"></option>
+          <option value="23" label="23"></option>
+          <option value="24" label="24"></option>
+          <option value="25" label="25"></option>
+        </datalist>
+      </div>
+
+      <div id="genBtnBox">
+        <button class="btn" id="genBtn">Generate</button>
+      </div>
+
+      <div id="passBox">
+        <output id="passOutput"></output>
+        <button class="btn" id="showBtn">
+          <i data-lucide="eye"></i>
+        </button>
+        <button class="btn" id="copyBtn">
+          <i data-lucide="copy"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Initialize Lucide icons -->
+    <script>
+      lucide.createIcons();
+    </script>
+    <script src="app.js"></script>
+  </body>
 </html>
