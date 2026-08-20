@@ -33,3 +33,14 @@ function buildPassword(length) {
   return arrPass;
 }
 
+function shuffleArray(array) {
+  for (let i = array.length - 1; i > 0; i--) {
+    const mixArray = new Uint8Array(1);
+    crypto.getRandomValues(mixArray);
+    const j = mixArray[0] % (i + 1);
+
+    [array[i], array[j]] = [array[j], array[i]];
+  }
+  return array;
+}
+
