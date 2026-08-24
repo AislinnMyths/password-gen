@@ -1,3 +1,12 @@
+//* --------------------- IMPORTS ---------------------
+
+import {
+  buildPassword,
+  shuffleArray,
+  verifyPass,
+  createStrPass
+} from "./passwordGenerator.js";
+
 //* ----------------------------------- DOM REFS -------------------------------------
 
 const slider = document.getElementById("range");
