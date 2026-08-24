@@ -44,3 +44,27 @@ function shuffleArray(array) {
   return array;
 }
 
+function verifyPass(strPass) {
+  let countUpper = 0;
+  let countNum = 0;
+  let countSymbol = 0;
+
+  for (const character of strPass) {
+    if (charSets[1].includes(character)) {
+      countUpper++;
+    }
+
+    if (charSets[2].includes(character)) {
+      countNum++;
+    }
+
+    if (charSets[3].includes(character)) {
+      countSymbol++;
+    }
+  }
+  if (countNum >= 3 && countSymbol >= 2 && countUpper >= 2) {
+    return true;
+  } else {
+    return false;
+  }
+}
