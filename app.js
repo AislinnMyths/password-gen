@@ -4,14 +4,24 @@ import {
   buildPassword,
   shuffleArray,
   verifyPass,
-  createStrPass
+  createStrPass,
 } from "./passwordGenerator.js";
 
-//* ----------------------------------- DOM REFS -------------------------------------
+//* --------------------- DOM REFS -----------------------
 
 const slider = document.getElementById("range");
+const genBtn = document.getElementById("genBtn");
+const showBtn = document.getElementById("showBtn");
+const copyBtn = document.getElementById("copyBtn");
+const passOutput = document.getElementById("passOutput");
+const themeBtn = document.getElementById("themeBtn");
+const msgCopied = document.getElementById("msgCopied");
 
-//* ----------------------------------- UI -------------------------------------
+//* --------------------- GLOBAL VARIABLES-----------------------
+
+let pass;
+
+//* ------------------------- UI ----------------------
 
 // SLIDER
 const handleInput = (el) => {
@@ -21,7 +31,42 @@ const handleInput = (el) => {
   el.style.setProperty("--range-pct", pct + "%");
 };
 
-//* ----------------------------------- EVENT LISTENERS -------------------------------------
+//* --------------------- EVENT LISTENERS ----------------------------
 
 slider.addEventListener("input", (e) => handleInput(e.target));
 handleInput(slider);
+
+genBtn.addEventListener("click", () => {
+  pass = createStrPass(slider.value);
+  passOutput.value = "*".repeat(slider.value);
+});
+
+showBtn.addEventListener("click", () => {
+  if (passOutput.value === pass) {
+    passOutput.value = "*".repeat(slider.value);
+    showBtn.innerHTML = '<i data-lucide="eye"></i>';
+  } else {
+    passOutput.value = pass;
+    showBtn.innerHTML = '<i data-lucide="eye-off"></i>';
+  }
+  lucide.createIcons();
+});
+
+copyBtn.addEventListener("click", async () => {
+  await navigator.clipboard.writeText(pass);
+  msgCopied.style.display = "block";
+  setTimeout(() => {
+    msgCopied.style.display = "none";
+  }, 3000);
+});
+
+themeBtn.addEventListener("click", () => {
+  if (document.documentElement.hasAttribute("data-theme")) {
+    document.documentElement.removeAttribute("data-theme");
+    themeBtn.innerHTML = '<i data-lucide="sun"></i>';
+  } else {
+    document.documentElement.setAttribute("data-theme", "dark");
+    themeBtn.innerHTML = '<i data-lucide="moon"></i>';
+  }
+  lucide.createIcons();
+});

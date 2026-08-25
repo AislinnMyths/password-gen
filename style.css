@@ -51,17 +51,16 @@ body {
   align-content: center;
   justify-content: center;
 }
- #sliderBox{
+#sliderBox {
   display: flex;
   flex-direction: row;
   margin-top: auto;
   font-weight: bold;
-
- }
+}
 
 #sliderBox label {
   margin-right: 10px;
-  white-space: nowrap
+  white-space: nowrap;
 }
 
 #passOutput {
@@ -96,8 +95,8 @@ body {
   padding: 5px;
 }
 
-#genBtnBox{
- margin: auto;
+#genBtnBox {
+  margin: auto;
 }
 
 #genBtn {
@@ -160,4 +159,10 @@ body {
   border-radius: 10px;
   border: 2px solid var(--bgControls);
   box-shadow: 0px 4px 8px rgba(53, 53, 53, 0.3);
+}
+
+/* ===================================== SPAN ==================================== */
+
+#msgCopied {
+  display: none;
 }
