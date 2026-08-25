@@ -1,11 +1,6 @@
 //* --------------------- IMPORTS ---------------------
 
-import {
-  buildPassword,
-  shuffleArray,
-  verifyPass,
-  createStrPass,
-} from "./passwordGenerator.js";
+import { createStrPass } from "./passwordGenerator.js";
 
 //* --------------------- DOM REFS -----------------------
 
@@ -16,6 +11,7 @@ const copyBtn = document.getElementById("copyBtn");
 const passOutput = document.getElementById("passOutput");
 const themeBtn = document.getElementById("themeBtn");
 const msgCopied = document.getElementById("msgCopied");
+const sliderNumBox = document.getElementById("sliderNumBox");
 
 //* --------------------- GLOBAL VARIABLES-----------------------
 
@@ -31,10 +27,21 @@ const handleInput = (el) => {
   el.style.setProperty("--range-pct", pct + "%");
 };
 
+function createSliderNum() {
+  for (let i = 13; i <= 25; i++) {
+    const num = document.createElement("span");
+    num.className = "sliderNum";
+    num.dataset.value = i;
+    num.textContent = i;
+    sliderNumBox.appendChild(num);
+  }
+}
+
 //* --------------------- EVENT LISTENERS ----------------------------
 
 slider.addEventListener("input", (e) => handleInput(e.target));
 handleInput(slider);
+createSliderNum();
 
 genBtn.addEventListener("click", () => {
   pass = createStrPass(slider.value);

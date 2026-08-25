@@ -16,7 +16,7 @@ function randomCharacter(charString) {
   return charString.charAt(index);
 }
 
-export function buildPassword(length) {
+function buildPassword(length) {
   const arrPass = [];
   for (let i = 0; i < 2; i++) {
     arrPass.push(randomCharacter(charSets[1]));
@@ -33,7 +33,7 @@ export function buildPassword(length) {
   return arrPass;
 }
 
-export function shuffleArray(array) {
+function shuffleArray(array) {
   for (let i = array.length - 1; i > 0; i--) {
     const mixArray = new Uint8Array(1);
     crypto.getRandomValues(mixArray);
@@ -44,7 +44,7 @@ export function shuffleArray(array) {
   return array;
 }
 
-export function verifyPass(strPass) {
+function verifyPass(strPass) {
   let countUpper = 0;
   let countNum = 0;
   let countSymbol = 0;

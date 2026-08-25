@@ -15,7 +15,6 @@
 
 [data-theme="dark"] {
   --bgPage: var(--darkGay);
-  --txt: var(--whitesmoke);
   --bgCard: var(--darkGrayishYellow);
   --bgBtn: var(--grayishYellow);
   --bgControls: var(--lightGray);

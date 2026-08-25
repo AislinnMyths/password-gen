@@ -51,17 +51,14 @@ body {
   align-content: center;
   justify-content: center;
 }
+
 #sliderBox {
   display: flex;
-  flex-direction: row;
+  flex-direction: column;
   margin-top: auto;
   font-weight: bold;
 }
 
-#sliderBox label {
-  margin-right: 10px;
-  white-space: nowrap;
-}
 
 #passOutput {
   display: block;
@@ -105,6 +102,17 @@ body {
 }
 
 /* ===================================== SLIDER ==================================== */
+
+#slider {
+  display: flex;
+  flex-direction: row;
+  font-weight: bold;
+}
+
+#slider label {
+  margin-right: 10px;
+  white-space: nowrap;
+}
 
 /* Target Input */
 #range {
@@ -165,4 +173,11 @@ body {
 
 #msgCopied {
   display: none;
+}
+
+#sliderNumBox {
+  display: flex;
+  justify-content: space-between;
+  width: 250px;
+  align-self: flex-end;
 }
