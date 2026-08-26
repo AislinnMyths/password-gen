@@ -7,8 +7,14 @@ const charSets = [
   "!@#$%^&*()_+-=[]{}|;:,.<>?",
 ];
 
+const requiredUpper = 3;
+const requiredSymbol = 3;
+const requiredNum = 3;
+const requiredTotal = requiredNum + requiredSymbol + requiredUpper;
+
 //* ----------------------------------- FUNCTIONS -------------------------------------
 
+// returns cryptographically random character from a string
 function randomCharacter(charString) {
   const charArray = new Uint8Array(1);
   crypto.getRandomValues(charArray);
@@ -16,66 +22,69 @@ function randomCharacter(charString) {
   return charString.charAt(index);
 }
 
+// Builds a password array with guaranteed minimums
 function buildPassword(length) {
   const arrPass = [];
-  for (let i = 0; i < 2; i++) {
+  for (let i = 0; i < requiredUpper; i++) {
     arrPass.push(randomCharacter(charSets[1]));
   }
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0; i < requiredNum; i++) {
     arrPass.push(randomCharacter(charSets[2]));
   }
-  for (let i = 0; i < 2; i++) {
+  for (let i = 0; i < requiredSymbol; i++) {
     arrPass.push(randomCharacter(charSets[3]));
   }
-  for (let i = 0; i < length - 7; i++) {
+  for (let i = 0; i < length - requiredTotal; i++) {
     arrPass.push(randomCharacter(charSets[0]));
   }
   return arrPass;
 }
 
+// Shuffles an array using Fisher-Yates algorithm with crypto randomness
 function shuffleArray(array) {
   for (let i = array.length - 1; i > 0; i--) {
     const mixArray = new Uint8Array(1);
     crypto.getRandomValues(mixArray);
     const j = mixArray[0] % (i + 1);
-
     [array[i], array[j]] = [array[j], array[i]];
   }
   return array;
 }
 
+// Returns true if the password meets all minimum security requirements
 function verifyPass(strPass) {
   let countUpper = 0;
   let countNum = 0;
   let countSymbol = 0;
 
-  for (const character of strPass) {
-    if (charSets[1].includes(character)) {
+  for (const char of strPass) {
+    if (charSets[1].includes(char)) {
       countUpper++;
     }
 
-    if (charSets[2].includes(character)) {
+    if (charSets[2].includes(char)) {
       countNum++;
     }
 
-    if (charSets[3].includes(character)) {
+    if (charSets[3].includes(char)) {
       countSymbol++;
     }
   }
-  if (countNum >= 3 && countSymbol >= 2 && countUpper >= 2) {
-    return true;
-  } else {
-    return false;
-  }
+  return (
+    countUpper >= requiredUpper &&
+    countNum >= requiredNum &&
+    countSymbol >= requiredSymbol
+  );
 }
 
+// Generates, shuffles and verifies a password of the given length
 export function createStrPass(length) {
+  const len = Number(length);
   let shuffled;
+
   do {
-    const arrPass = buildPassword(length);
-    shuffled = shuffleArray(arrPass);
+    shuffled = shuffleArray(buildPassword(len));
   } while (!verifyPass(shuffled));
 
-  let myPass = shuffled.join("");
-  return myPass;
+  return shuffled.join("");
 }

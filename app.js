@@ -13,13 +13,13 @@ const themeBtn = document.getElementById("themeBtn");
 const msgCopied = document.getElementById("msgCopied");
 const sliderNumBox = document.getElementById("sliderNumBox");
 
-//* --------------------- GLOBAL VARIABLES-----------------------
+//* --------------------- STATES-----------------------
 
 let pass;
 
-//* ------------------------- UI ----------------------
+//* ------------------------- FUNCTIONS ----------------------
 
-// SLIDER
+// Updates the CSS custom property that controls the slider fill
 const handleInput = (el) => {
   const min = el.min || 13;
   const max = el.max || 25;
@@ -27,6 +27,7 @@ const handleInput = (el) => {
   el.style.setProperty("--range-pct", pct + "%");
 };
 
+// Dynamically creates numbered span markers
 function createSliderNum() {
   for (let i = 13; i <= 25; i++) {
     const num = document.createElement("span");
@@ -40,8 +41,7 @@ function createSliderNum() {
 //* --------------------- EVENT LISTENERS ----------------------------
 
 slider.addEventListener("input", (e) => handleInput(e.target));
-handleInput(slider);
-createSliderNum();
+
 
 genBtn.addEventListener("click", () => {
   pass = createStrPass(slider.value);
@@ -77,3 +77,10 @@ themeBtn.addEventListener("click", () => {
   }
   lucide.createIcons();
 });
+
+//* --------------------- INIT ----------------------------
+
+
+handleInput(slider);
+
+createSliderNum();
