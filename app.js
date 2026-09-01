@@ -20,11 +20,19 @@ let pass;
 //* ------------------------- FUNCTIONS ----------------------
 
 // Updates the CSS custom property that controls the slider fill
-const handleInput = (el) => {
+const handleSlider = (el) => {
   const min = el.min || 13;
   const max = el.max || 25;
   const pct = ((el.value - min) / (max - min)) * 100;
   el.style.setProperty("--range-pct", pct + "%");
+
+  document.querySelectorAll(".sliderNum").forEach((span) => {
+    span.classList.remove("active");
+  });
+  const selNum = document.querySelector(`[data-value="${el.value}"]`);
+  if (selNum) {
+    selNum.classList.add("active");
+  }
 };
 
 // Dynamically creates numbered span markers
@@ -40,8 +48,7 @@ function createSliderNum() {
 
 //* --------------------- EVENT LISTENERS ----------------------------
 
-slider.addEventListener("input", (e) => handleInput(e.target));
-
+slider.addEventListener("input", (e) => handleSlider(e.target));
 
 genBtn.addEventListener("click", () => {
   pass = createStrPass(slider.value);
@@ -80,7 +87,6 @@ themeBtn.addEventListener("click", () => {
 
 //* --------------------- INIT ----------------------------
 
-
-handleInput(slider);
+handleSlider(slider);
 
 createSliderNum();
