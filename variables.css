@@ -1,21 +1,26 @@
-:root {
-  --darkGray: #353535;
-  --lightGray: #c8c9c8;
-  --whitesmoke: #f5f5f5;
-  --grayishYellow: #bdbbb0;
-  --darkGrayishYellow: #8a897c;
 
-  --bgPage: var(--whitesmoke);
-  --txt: var(--darkGray);
-  --bgCard: var(--darkGrayishYellow);
-  --bgBtn: var(--grayishYellow);
-  --bgControls: var(--lightGray);
-  --details: var(--darkGray);
+:root {
+  --pink: #e8d7f1;
+  --grayPink: #e0afd1;
+  --lightRed: #e84f71 ;  
+  --violet: #4a306d;
+  --darkBlue: #0e273c;
+
+  --bgPage: var(--pink);
+  --txt: var(--violet);
+  --bgCard: var(--lightRed);
+  --bgBtn: var(--grayPink);
+  --bgControls: var(--pink);
+  --details: var(--darkBlue);
+  --highlight: var(--pink);
 }
 
 [data-theme="dark"] {
-  --bgPage: var(--darkGray);
-  --bgCard: var(--darkGrayishYellow);
-  --bgBtn: var(--grayishYellow);
-  --bgControls: var(--lightGray);
+  --bgPage: var(--darkBlue);
+  --bgCard: var(--violet);
+  --bgBtn: var(--darkBlue);
+  --bgControls: var(--lightRed);
+  --details: var(--grayPink);
+  --txt: var(--pink);
+  --highlight: var(--lightRed);
 }
